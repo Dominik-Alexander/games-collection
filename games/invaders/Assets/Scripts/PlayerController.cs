@@ -1,18 +1,34 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    public float moveSpeed = 5f;
+    [SerializeField] private float speed = 5f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private Rigidbody2D body;
+    private Vector2 moveInput;
+
+    void Awake()
     {
-        
+        body = GetComponent<Rigidbody2D>();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnMove(InputAction.CallbackContext context)
     {
-        transform.Translate(Vector2.right * moveSpeed * Time.deltaTime);
+        moveInput = context.ReadValue<Vector2>();
+        Debug.Log($"Move Input: {moveInput}");
+    }
+
+    public void OnShoot(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            Debug.Log("Pew!");
+        }
+    }
+
+    void FixedUpdate()
+    {
+        body.MovePosition(new Vector2(body.position.x + moveInput.x * speed * Time.fixedDeltaTime, body.position.y));
     }
 }
