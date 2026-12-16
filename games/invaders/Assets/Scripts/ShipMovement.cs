@@ -20,6 +20,7 @@ public class ShipMovement : MonoBehaviour
     {
         if (collision.gameObject.tag == "Boundary")
         {
+            transform.position = new Vector3(transform.position.x, transform.position.y -1, transform.position.z);
             moveSpeed *= -1;
         }
     }
