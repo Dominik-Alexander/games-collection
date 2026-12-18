@@ -8,6 +8,8 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D body;
     private Vector2 moveInput;
 
+    public GameObject projectile;
+
     void Awake()
     {
         body = GetComponent<Rigidbody2D>();
@@ -23,7 +25,7 @@ public class PlayerController : MonoBehaviour
     {
         if (context.performed)
         {
-            Debug.Log("Pew!");
+            Instantiate(projectile, transform.position, Quaternion.identity);
         }
     }
 
